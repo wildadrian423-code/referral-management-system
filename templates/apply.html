@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAZI Referral Management System - Apply</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #4b2bbd, #6a3df0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .apply-container {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            padding: 35px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .system-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #4b2bbd;
+            margin-bottom: 10px;
+        }
+
+        .sub-title {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .info-box {
+            background: #f3efff;
+            color: #4b2bbd;
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #5a35d6;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #5a35d6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #4527a0;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .back-link a {
+            text-decoration: none;
+            color: #5a35d6;
+            font-weight: bold;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            text-align: center;
+            margin-bottom: 16px;
+            color: green;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="apply-container">
+        <div class="system-title">KAZI Apply</div>
+        <div class="sub-title">Complete your referral-based application</div>
+
+        {% if message %}
+        <div class="message">{{ message }}</div>
+        {% endif %}
+
+        <div class="info-box">
+            Submit your application details below. Your application will be recorded as pending review.
+        </div>
+
+        <form method="POST" action="/apply">
+            <div class="form-group">
+                <input type="text" name="full_name" placeholder="Enter full name" required>
+            </div>
+
+            <div class="form-group">
+                <input type="email" name="candidate_email" placeholder="Enter email" required>
+            </div>
+
+            <div class="form-group">
+                <input type="text" name="job_title" placeholder="Enter job title" required>
+            </div>
+
+            <button type="submit">Submit Application</button>
+        </form>
+
+        <div class="back-link">
+            <a href="/">Back to login</a>
+        </div>
+    </div>
+</body>
+</html>

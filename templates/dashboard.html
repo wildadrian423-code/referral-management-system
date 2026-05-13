@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAZI Referral Management System - Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #4b2bbd, #6a3df0);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .dashboard-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+        }
+
+        .header h1 {
+            color: #4b2bbd;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+        }
+
+        .card h2 {
+            color: #4b2bbd;
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 240px;
+            margin-bottom: 16px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #5a35d6;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #5a35d6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #4527a0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f3efff;
+            color: #4b2bbd;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status.interviewing {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status.hired {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logout-link {
+            text-decoration: none;
+            color: white;
+            background: #5a35d6;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .logout-link:hover {
+            background: #4527a0;
+        }
+
+        .empty-message {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .error-message {
+            color: red;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .status-form {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .status-form select {
+            min-width: 150px;
+            padding: 8px 10px;
+        }
+
+        .status-form button {
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header">
+            <div class="top-bar">
+                <div>
+                    <h1>KAZI Referral Dashboard</h1>
+                    <p>Manage employee referrals and track candidate progress.</p>
+                </div>
+                <a href="/" class="logout-link">Logout</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Create New Referral</h2>
+
+            {% if error %}
+            <p class="error-message">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST" action="/dashboard">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="email" name="candidate_email" placeholder="Candidate email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="job_title" placeholder="Job title" required>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit">Create Referral</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Referral List</h2>
+
+            {% if referrals %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Candidate Email</th>
+                        <th>Job Title</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for referral in referrals %}
+                    <tr>
+                        <td>{{ referral["candidate_email"] }}</td>
+                        <td>{{ referral["job_title"] }}</td>
+                        <td>
+                            <form method="POST" action="/update-status" class="status-form">
+                                <input type="hidden" name="referral_id" value="{{ referral['id'] }}">
+                                <select name="status">
+                                    <option value="Pending" {% if referral["status"] == "Pending" %}selected{% endif %}>Pending</option>
+                                    <option value="Interviewing" {% if referral["status"] == "Interviewing" %}selected{% endif %}>Interviewing</option>
+                                    <option value="Hired" {% if referral["status"] == "Hired" %}selected{% endif %}>Hired</option>
+                                    <option value="Rejected" {% if referral["status"] == "Rejected" %}selected{% endif %}>Rejected</option>
+                                </select>
+                                <button type="submit">Update</button>
+                            </form>
+                        </td>
+                        <td>{{ referral["created_at"] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="empty-message">No referrals created yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

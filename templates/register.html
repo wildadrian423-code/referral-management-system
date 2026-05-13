@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAZI Referral Management System - Register</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #4b2bbd, #6a3df0);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .register-container {
+            background: white;
+            width: 400px;
+            padding: 35px 30px;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .system-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #4b2bbd;
+            margin-bottom: 10px;
+        }
+
+        .sub-title {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #5a35d6;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #5a35d6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #4527a0;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .login-link a {
+            text-decoration: none;
+            color: #5a35d6;
+            font-weight: bold;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="system-title">KAZI Referral Management System</div>
+        <div class="sub-title">Create your account</div>
+
+        <form method="POST" action="/register">
+            <div class="form-group">
+                <input type="text" name="full_name" placeholder="Enter full name" required>
+            </div>
+
+            <div class="form-group">
+                <input type="email" name="email" placeholder="Enter email" required>
+            </div>
+
+            <div class="form-group">
+                <input type="password" name="password" placeholder="Enter password" required>
+            </div>
+
+            <div class="form-group">
+                <select name="role" required>
+                    <option value="">Select role</option>
+                    <option value="employee">Employee</option>
+                    <option value="candidate">Candidate</option>
+                </select>
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <div class="login-link">
+            <a href="/">Back to login</a>
+        </div>
+    </div>
+</body>
+</html>
